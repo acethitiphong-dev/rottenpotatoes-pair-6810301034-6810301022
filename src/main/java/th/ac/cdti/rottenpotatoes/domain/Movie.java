@@ -7,13 +7,17 @@ public record Movie(String title, Rating rating,
         implements Comparable<Movie> {
     public Movie {                          // compact constructor
         Objects.requireNonNull(title, "title");
-        Objects.requireNonNull(rating, "rating");
+
         Objects.requireNonNull(releaseDate, "releaseDate");
         if (title.isBlank()) {
             throw new IllegalArgumentException("title must not be blank");
         }
         if (releaseDate.getYear() < 1930) {
             throw new IllegalArgumentException("release year must be 1930 or later");
+        }
+        if (!ReleasePolicy.isAllowed(releaseDate, rating)) {
+            throw new IllegalArgumentException(
+                    "rating is required for movies released on or after " + ReleasePolicy.MPAA_START);
         }
         title = title.strip();
         description = description == null ? "" : description;
