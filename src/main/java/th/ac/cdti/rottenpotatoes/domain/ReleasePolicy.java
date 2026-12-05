@@ -1,3 +1,4 @@
+
 package th.ac.cdti.rottenpotatoes.domain;
 
 import java.time.LocalDate;
@@ -23,24 +24,25 @@ public final class ReleasePolicy {
    * Tells whether a movie released on this date must carry a rating.
    *
    * @param releaseDate the release date of the movie
-   * TODO 1.1: @return true if and only if {@code releaseDate} is on or after 1 November 1968
-   * TODO 1.2: @throws NullPointerException if {@code releaseDate} is null
+   * @return true if and only if {@code releaseDate} is on or after 1 November 1968
+   * @throws NullPointerException if {@code releaseDate} is null
    */
   public static boolean requiresRating(LocalDate releaseDate) {
     Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+    return !releaseDate.isBefore(MPAA_START);
   }
 
   /**
    * Tells whether a movie with this release date and rating satisfies the policy.
    *
    * @param releaseDate the release date of the movie
-   * TODO 1.3: @param rating the rating, or null when the movie has none
-   * TODO 1.4: @return true if {@code rating} is present, or if no rating is required on {@code releaseDate}
-   * TODO 1.5: @throws NullPointerException if {@code releaseDate} is null
+   * @param rating the rating, or null when the movie has none
+   * @return true if and only if {@code rating} is present, or if no rating is required on
+   *     {@code releaseDate}
+   * @throws NullPointerException if {@code releaseDate} is null
    */
   public static boolean isAllowed(LocalDate releaseDate, Rating rating) {
     Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+    return !requiresRating(releaseDate) || rating != null;
   }
 }
