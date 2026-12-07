@@ -11,7 +11,7 @@ public final class StringCalculator {
             return 0;
         }
         if (numbers.contains(",")) {
-            String[] parts = numbers.split(",");
+            String[] parts = numbers.split("[,\n]");
             int sum = 0;
             for (String part : parts) {
                 sum = sum + Integer.parseInt(part);
