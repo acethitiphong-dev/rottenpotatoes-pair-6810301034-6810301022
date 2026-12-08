@@ -6,7 +6,7 @@
 
 | บรรทัดในร่าง | ปัญหา / เหตุผล | ตัดสิน |
 |---|---|---|
-| 22 — `TC-14 \| isAllowed \| 1968-11-01, null \| false \| BV on start × RT1 \|` | `@return` ของ `isAllowed` สัญญาเฉพาะกรณีที่ผลเป็น `true` เท่านั้น กรณี `false` ไม่ได้อยู่ในสัญญา | **แก้ contract แล้วเก็บ** |
+| 22 — `TC-14 \| isAllowed \| 1968-11-01, null \| false \| BV on start × RT1 \|` | ผลที่คาดคือ `false` ซึ่ง `@return` ของ `isAllowed` สัญญาไว้แล้ว (`true if and only if ...`) จึงไม่ต้องแก้ contract | **เก็บ** |
 | 24–27 — `TC-16` ถึง `TC-19` | เป็นกรณีที่ใช้แบ่งกลุ่มตาม `rating` ซึ่งเป็น partition ที่ไม่จำเป็นในร่างส่วนนี้ | **ตัด** |
 | 34 — `TC-26 \| isAllowed \| null, G \| NullPointerException \| DP3 with a rating present \|` | แม้จะมี rating ก็ยังเกิด `NullPointerException` เมื่อ `releaseDate` เป็น `null` | **เก็บ** |
 | ไม่มี — ส่วนที่ 3 ของร่าง (บรรทัด 58–77) | ยังไม่มีกรณีทดสอบในส่วนนี้ | **เพิ่ม** |
@@ -17,14 +17,14 @@
 
 | การตัดสิน | จำนวน |
 |---|---:|
-| แก้ | 3 |
+| แก้ | 2 |
 | ตัด | 23 |
-| เก็บ | 21 |
+| เก็บ | 22 |
 | เพิ่ม | 1 |
 
 ## Contract changed
 
-แก้ contract ในกรณี `isAllowed` ให้ระบุว่า `@return` สัญญาเฉพาะกรณีที่คืนค่า `true` เท่านั้น ส่วนกรณีคืนค่า `false` ไม่ได้เป็นผลลัพธ์ที่ contract รับประกัน
+none
 
 ## ข้อควรระวัง
 
